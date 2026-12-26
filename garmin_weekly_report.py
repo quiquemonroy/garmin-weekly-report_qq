@@ -18,14 +18,8 @@ def init_garmin() -> Garmin:
     email = os.getenv("GARMIN_EMAIL")
     password = os.getenv("GARMIN_PASSWORD")
 
-    try:
-        client = Garmin()
-        client.login(token_dir)
-    except Exception:
-        client = Garmin(email=email, password=password)
-        client.login()
-        client.garth.dump(token_dir)
-
+    client = Garmin(email=email, password=password)
+    client.login(token_dir)
     return client
 
 
