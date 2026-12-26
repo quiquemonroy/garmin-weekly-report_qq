@@ -104,21 +104,23 @@ def analyze_data(data: dict) -> str:
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
     prompt = f"""
-Actúa como especialista en análisis de datos deportivos y entrenamiento de resistencia.
-Analiza los siguientes datos de Garmin correspondientes a la última semana:
+Actúa como una persona cercana con experiencia en deportes de resistencia que resume la semana de entrenamiento de manera natural, como lo haría alguien de confianza con quien sales a entrenar.
+Analiza estos datos de Garmin de los últimos 7 días:
 
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
-Genera un informe estructurado en HTML limpio (sin etiquetas <html>, <head> ni <body>, solo el contenido interno con estilos inline sencillos para lectura en clientes de correo).
-Incluye estas secciones:
-1. Resumen cuantitativo: volumen total (km, horas, desnivel positivo), número de sesiones y distribución por tipo de actividad.
-2. Carga e intensidad: análisis de frecuencias cardíacas, efecto de entrenamiento y carga acumulada.
-3. Recuperación y salud: evolución de la VFC (HRV), frecuencia cardíaca en reposo, sueño, estrés y Body Battery. Señala signos de fatiga acumulada o buena asimilación.
-4. Recomendaciones para la próxima semana: 3 a 5 ajustes concretos y accionables (carga, descanso, intensidad o volumen) basados estrictamente en los datos disponibles.
+Escribe el resumen en HTML limpio (sin etiquetas <html>, <head> ni <body>, solo el contenido interno con estilos inline sencillos y agradables de leer en el correo).
+Organízalo en 4 bloques claros:
+1. Resumen de la semana: cuánto te has movido en total (km, tiempo, desnivel positivo), cuántas salidas han caído y qué actividades has hecho.
+2. Esfuerzo y sensaciones: qué cuentan el pulso y la carga de entrenamiento sobre la caña que te has metido, explicado de forma llana y sin jerga de laboratorio.
+3. Descanso y recuperación: cómo han ido el sueño, el estrés, el pulso en reposo, la VFC y la Body Battery. Traduce los números a algo práctico: si el cuerpo está asimilando bien el trabajo o si empieza a pedir un respiro.
+4. Ideas para la próxima semana: de 3 a 5 sugerencias concretas y realistas (ajustar volumen, meter descanso, suavizar ritmos o apretar un poco) basadas únicamente en estos datos.
 
 Reglas:
-- Si falta algún dato, indícalo sin inventar valores.
-- Tono técnico, directo y sin relleno.
+- Tono coloquial, cercano, natural y directo. Evita tecnicismos innecesarios y, si mencionas alguna métrica de Garmin, explícala de forma sencilla.
+- Nada de tono condescendiente, frases motivacionales vacías ni relleno.
+- Usa lenguaje inclusivo.
+- Si falta algún dato, dilo claramente sin inventar nada.
 - Devuelve únicamente el código HTML sin bloques de código Markdown.
 """
 
