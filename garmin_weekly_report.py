@@ -11,7 +11,7 @@ from garminconnect import Garmin
 from google import genai
 
 load_dotenv()
-
+#
 
 def init_garmin() -> Garmin:
     token_dir = os.path.expanduser(os.getenv("GARMIN_TOKENS", "~/.garminconnect"))
